@@ -1,0 +1,147 @@
+Create a Task Management API System with monitoring using Docker Compose and multi-stage builds. This should be production-ready and demonstrate advanced Docker practices.
+Architecture (6 services):
+
+Backend API (Node.js/Express or Python/FastAPI)
+
+RESTful API for task CRUD operations
+JWT authentication
+Input validation
+Multi-stage Dockerfile (builder + production)
+
+
+PostgreSQL Database
+
+Persistent volume for data
+Initialization script for schema
+Health checks
+
+
+Redis Cache
+
+Cache frequently accessed tasks
+Session storage
+Health checks
+
+
+Nginx Reverse Proxy
+
+SSL/TLS termination (self-signed cert)
+Load balancing ready
+Rate limiting
+Custom Dockerfile with optimized config
+
+
+Prometheus (Metrics Collection)
+
+Scrape metrics from API
+Custom configuration
+
+
+Grafana (Monitoring Dashboard)
+
+Pre-configured dashboard for API metrics
+Shows request rates, latency, errors
+
+
+
+Key Docker Features to Demonstrate:
+✅ Multi-stage builds for Backend API (reduce image size by 60%+)
+✅ Docker networks (separate frontend/backend networks)
+✅ Named volumes for data persistence
+✅ Health checks for all services
+✅ Environment variables and secrets management
+✅ .dockerignore files
+✅ Build arguments for flexible builds
+✅ Resource limits (memory, CPU)
+✅ Depends_on with conditions
+✅ Custom bridge networks
+API Endpoints:
+POST   /api/auth/register
+POST   /api/auth/login
+GET    /api/tasks
+POST   /api/tasks
+PUT    /api/tasks/:id
+DELETE /api/tasks/:id
+GET    /api/metrics (Prometheus format)
+GET    /api/health
+Multi-Stage Build Example Structure:
+dockerfile# Stage 1: Build
+FROM node:18-alpine AS builder
+# ... build steps
+
+# Stage 2: Production
+FROM node:18-alpine AS production
+# ... copy only necessary files
+```
+
+**Project Structure:**
+```
+task-management-system/
+├── docker-compose.yml
+├── .env.example
+├── README.md
+├── backend/
+│   ├── Dockerfile (multi-stage)
+│   ├── .dockerignore
+│   ├── src/
+│   └── package.json
+├── nginx/
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   └── ssl/ (self-signed certs)
+├── database/
+│   └── init.sql
+├── prometheus/
+│   └── prometheus.yml
+└── grafana/
+    └── dashboards/
+        └── api-dashboard.json
+Deliverables:
+
+Complete working system with all 6 services
+Comprehensive README.md with:
+
+Architecture diagram (ASCII art is fine)
+Setup instructions
+How to push to Docker Hub
+Performance metrics (image sizes before/after multi-stage)
+API documentation
+Monitoring access instructions
+
+
+docker-compose.yml with:
+
+Networks configuration
+Volume management
+Health checks
+Resource limits
+
+
+Individual Dockerfiles for each custom service
+.env.example for configuration
+Brief documentation explaining:
+
+Why multi-stage builds were used
+Network security setup
+How monitoring works
+
+
+
+Useful Features:
+
+Pagination for task lists
+Task filtering (completed/pending)
+User-specific tasks
+Request logging
+Error tracking
+Performance monitoring
+
+Make it production-ready:
+
+Non-root users in containers
+Security best practices
+Proper error handling
+Logging to stdout/stderr
+Graceful shutdown handling
+
+This project demonstrates real-world DevOps skills, Docker expertise, and creates a genuinely useful tool that could be extended further.
